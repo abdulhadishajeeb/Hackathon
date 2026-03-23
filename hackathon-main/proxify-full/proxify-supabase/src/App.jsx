@@ -1,4 +1,3 @@
-// src/App.jsx
 import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { LanguageProvider, useLang } from './context/LanguageContext'
@@ -27,7 +26,10 @@ function Navbar() {
           <>
             <NavLink to="/post" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{t.post}</NavLink>
             <NavLink to="/profile" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{t.profile}</NavLink>
-            <button className="btn-logout" onClick={logout}>{t.logout}</button>
+            <button className="btn-logout" onClick={() => {
+              console.log('logout clicked')
+              logout()
+            }}>{t.logout}</button>
           </>
         )}
         {!user && <NavLink to="/login" className="btn-signin">{t.signIn}</NavLink>}
